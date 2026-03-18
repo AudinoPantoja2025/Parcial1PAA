@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS enlaces CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE enlaces;
+
+CREATE TABLE IF NOT EXISTS links (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    original_url VARCHAR(2048) NOT NULL,
+    original_url_hash CHAR(64) NOT NULL UNIQUE,
+    short_code VARCHAR(20) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

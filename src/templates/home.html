@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}HOME | Acortador{% endblock %}
+
+{% block content %}
+<h2 class="h4 mb-3">Registrar nuevo enlace</h2>
+<form action="{{ url_for('links.store_link') }}" method="post" class="row g-3">
+  <div class="col-12">
+    <label for="original_url" class="form-label">URL original</label>
+    <input
+      type="url"
+      class="form-control"
+      id="original_url"
+      name="original_url"
+      placeholder="https://ejemplo.com/articulo"
+      required
+    />
+  </div>
+  <div class="col-12">
+    <label for="image_url" class="form-label">URL de imagen</label>
+    <input
+      type="text"
+      class="form-control"
+      id="image_url"
+      name="image_url"
+      placeholder="https://imagenes.com/portada.jpg o data:image/png;base64,..."
+      required
+    />
+  </div>
+  <div class="col-12">
+    <label for="description" class="form-label">Descripcion</label>
+    <textarea
+      class="form-control"
+      id="description"
+      name="description"
+      rows="4"
+      placeholder="Describe el contenido del enlace"
+      required
+    ></textarea>
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Enviar</button>
+  </div>
+</form>
+{% endblock %}

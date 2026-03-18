@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Acortador de Enlaces{% endblock %}</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-main: #f4f7fb;
+        --card-bg: #ffffff;
+        --brand: #0b7285;
+        --brand-dark: #0a5f6f;
+      }
+
+      body {
+        background: radial-gradient(circle at top right, #d3f1f5 0%, #f4f7fb 40%, #e9eff8 100%);
+        min-height: 100vh;
+      }
+
+      .app-shell {
+        max-width: 980px;
+        margin: 32px auto;
+      }
+
+      .brand-box {
+        background: linear-gradient(120deg, var(--brand), var(--brand-dark));
+        color: #fff;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 10px 20px rgba(11, 114, 133, 0.24);
+      }
+
+      .content-card {
+        background: var(--card-bg);
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        padding: 22px;
+      }
+
+      .nav-link.active {
+        background-color: var(--brand) !important;
+        color: #fff !important;
+      }
+
+      .btn-primary {
+        background-color: var(--brand);
+        border-color: var(--brand);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--brand-dark);
+        border-color: var(--brand-dark);
+      }
+
+      .table img {
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container app-shell">
+      <header class="brand-box mb-4">
+        <h1 class="h3 mb-1">Sistema Acortador de Enlaces</h1>
+        <p class="mb-0">Flask + MySQL + MongoDB con arquitectura MVC</p>
+      </header>
+
+      <ul class="nav nav-pills mb-4">
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{{ url_for('links.home') }}">HOME</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/enlaces' %}active{% endif %}" href="{{ url_for('links.list_links') }}">ENLACES</a>
+        </li>
+      </ul>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <section class="content-card">
+        {% block content %}{% endblock %}
+      </section>
+    </main>
+  </body>
+</html>
